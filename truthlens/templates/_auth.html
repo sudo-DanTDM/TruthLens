@@ -1,0 +1,3 @@
+{% macro field(name, label, type="text", value="", auto="", hint="") %}
+<label class="field"><span>{{ label }}</span><input name="{{ name }}" type="{{ type }}" value="{{ value }}" autocomplete="{{ auto }}" required{% if type == "password" and auto == "new-password" %} minlength="8" maxlength="128"{% endif %}>{% if hint %}<small>{{ hint }}</small>{% endif %}</label>
+{% endmacro %}

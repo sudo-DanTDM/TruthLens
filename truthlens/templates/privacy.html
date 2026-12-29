@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Privacy and methods{% endblock %}
+{% block main %}
+<article class="wrap prose">
+  <h1>Privacy and methods</h1>
+  <h2>What happens to your files</h2>
+  <p>Pictures and videos are analysed on this server and are never sent to another company. They are stored outside the public web folder and only you and the administrators can open them. Deleting a result deletes its file too.</p>
+  <h2>What happens to news text</h2>
+  <p>The language check runs on this server. To compare claims with sources, up to three short claims are sent as search terms to Google News and Wikipedia, and to Google Fact Check if it is set up. Your name and email are not sent. Do not paste private text.</p>
+  <h2>How media is scored</h2>
+  <p>OpenCV finds each face. A face manipulation model published by <a href="https://arxiv.org/abs/2503.19683" rel="noopener">Yermakov, Cech and Matas (2025)</a> scores it. A second model, <a href="https://huggingface.co/haywoodsloan/ai-image-detector-deploy" rel="noopener">ai-image-detector</a>, judges whether the whole picture was made by a generator. A score of 70% or more is labelled likely manipulated, and 40% to 70% suspicious.</p>
+  <h2>How news is scored</h2>
+  <p>Evidence decides first. A language model compares each claim with what the sources say. Writing style alone can only lead to "Suspicious", because a false story can be written calmly and a true one badly.</p>
+  <h2>Where it goes wrong</h2>
+  <ul>
+    <li>Heavy compression, filters, small faces and side views can raise or lower a score.</li>
+    <li>New generators and editing methods can go unnoticed.</li>
+    <li>The models learned from limited sets of people and languages. News checks work in English only.</li>
+    <li>Recent events may not have been covered by any source yet.</li>
+  </ul>
+  <p>Do not use a result as the only basis for an accusation or a legal decision.</p>
+</article>
+{% endblock %}

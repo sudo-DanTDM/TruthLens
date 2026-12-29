@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Check a picture or video{% endblock %}
+{% block main %}
+<section class="wrap work">
+  <h1>Check a picture or video</h1>
+  {% for name in missing %}<p class="note warn">{{ name }} is not installed, so that part of the analysis is unavailable.</p>{% endfor %}
+  <form id="media-form" novalidate>
+    <label class="drop" id="drop">
+      <input type="file" id="file" name="file" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/png,video/mp4">
+      <span class="drop-empty">{{ icon("upload", "big") }}<strong>Choose a file or drop it here</strong><span>JPG or PNG up to 15 MB, MP4 up to 100 MB and 10 minutes</span></span>
+      <span class="drop-preview" hidden></span>
+    </label>
+    <p class="file-line" id="file-line" hidden></p>
+    <p class="note error" id="form-error" role="alert" hidden></p>
+    <div class="upload-bar" id="upload-bar" hidden><progress max="100" value="0"></progress><span>Uploading</span></div>
+    <button class="btn" id="go" disabled>Analyse file</button>
+  </form>
+  <p class="hint">Works best with a clear, front-facing face. Your file stays on this server. <a href="{{ url_for('pages.privacy') }}">How it works</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/detect.js') }}" defer></script>{% endblock %}

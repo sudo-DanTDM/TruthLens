@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}TruthLens: check pictures, videos and news before you share{% endblock %}
+{% block body_class %}home{% endblock %}
+{% macro story(marked) %}
+{% macro m(note, side="") %}{% if marked %}<mark class="{{ side }}" data-note="{{ note }}">{{ caller() }}</mark>{% else %}{{ caller() }}{% endif %}{% endmacro %}
+<p class="clip-title">{% call m("Shouting") %}Doctors STUNNED:{% endcall %} fruit {% call m("Cure claim") %}cures diabetes{% endcall %} in 3 days</p>
+<p>{% call m("Hidden-truth framing") %}Big Pharma{% endcall %} does not want you to see this. {% call m("Nobody is named") %}Some experts say{% endcall %} patients can throw their insulin away.</p>
+<p>{% call m("Pressure to share") %}Share this before it is deleted.{% endcall %}</p>
+{% endmacro %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>Look closer before you share</h1>
+      <p>TruthLens checks pictures and videos for face swaps and AI generation, and compares news claims with fact-checkers.</p>
+      <a class="btn light" href="{{ url_for('pages.detect_media') }}">Start detection</a>
+      <a class="btn ghost" href="{{ url_for('pages.detect_news') }}">Check a news story</a>
+    </div>
+    <figure class="lens-demo">
+      <div class="clip" id="clip" tabindex="0" aria-label="Sample story. Move the lens with the pointer or arrow keys to reveal its warning signs.">
+        <div class="clip-layer">{{ story(false) }}</div>
+        <div class="clip-layer under" aria-hidden="true">{{ story(true) }}</div>
+        <div class="lens" aria-hidden="true"></div>
+      </div>
+      <figcaption>Move the lens over this made-up story to see its warning signs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap explain">
+  <div>
+    <h2>What is a deepfake?</h2>
+    <p>A picture, video or voice made or altered with AI so that someone appears to do or say something they never did. Common kinds are swapped faces, changed lip movements, and people who do not exist at all.</p>
+  </div>
+  <div>
+    <h2>What is fake news?</h2>
+    <p>False or misleading information presented as news. Some of it is invented. More often a real event, number or photo is given a false meaning, which makes it harder to spot.</p>
+  </div>
+</section>
+
+<section class="tools">
+  <div class="wrap">
+    <h2>What you can check</h2>
+    <div class="tool-pair">
+      <article class="tool media">
+        {{ icon("image", "big") }}
+        <h3>Pictures and videos</h3>
+        <ul>
+          <li>Finds each face and scores it for swapping or re-animation</li>
+          <li>Tests whether the whole picture came from an AI generator</li>
+          <li>Reads up to 16 frames across a video and charts the score over time</li>
+          <li>Shades the areas that drove a high score</li>
+        </ul>
+        <a class="btn" href="{{ url_for('pages.detect_media') }}">Check a file</a>
+      </article>
+      <article class="tool newsy">
+        {{ icon("news", "big") }}
+        <h3>Headlines, articles and links</h3>
+        <ul>
+          <li>Picks out the claims that can be checked</li>
+          <li>Searches fact-checkers, established outlets and Wikipedia</li>
+          <li>Says whether each source supports or contradicts the claim, with a link</li>
+          <li>Highlights sensational or misleading wording</li>
+        </ul>
+        <a class="btn violet" href="{{ url_for('pages.detect_news') }}">Check a story</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>How to read a result</h2>
+  <dl class="labels">
+    {% for key, text in [
+      ("authentic", "No signs of manipulation were found, or trusted sources report the same claim."),
+      ("suspicious", "Some warning signs, but not enough to call. Find the original before you share."),
+      ("manipulated", "Strong signs of manipulation, or trusted sources contradict the claim."),
+      ("inconclusive", "Not enough evidence either way. TruthLens says so and does not guess."),
+    ] %}
+    <div class="label-row {{ key }}"><dt>{{ icon(key) }}{{ VERDICTS[key] }}</dt><dd>{{ text }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <h2>Why checking matters</h2>
+    <div class="fact-grid">
+      <p><strong>55.5%</strong> How often people correctly spot deepfakes, across 56 studies. Guessing gives 50%. <a href="https://doi.org/10.1016/j.chbr.2024.100538" rel="noopener">Diel et al., 2024</a></p>
+      <p><strong>70%</strong> How much more likely false news was to be retweeted than true news on Twitter. <a href="https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308" rel="noopener">Vosoughi et al., 2018</a></p>
+      <p><strong>6 times</strong> How much longer true stories took to reach 1,500 people. <a href="https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308" rel="noopener">Vosoughi et al., 2018</a></p>
+    </div>
+    <p class="usage">On this site so far: {{ counts.media }} media {{ "check" if counts.media == 1 else "checks" }} and {{ counts.news }} news {{ "check" if counts.news == 1 else "checks" }} completed.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/lens.js') }}" defer></script>{% endblock %}

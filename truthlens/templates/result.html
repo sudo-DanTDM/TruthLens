@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Result: {{ analysis.title|truncate(60) }}{% endblock %}
+{% block main %}
+<div class="wrap" id="result" data-id="{{ analysis.public_id }}" data-own="{{ own|int }}" aria-live="polite">
+  <div class="waiting"><div class="scan" aria-hidden="true"><i></i></div><h1>Loading result</h1></div>
+</div>
+<dialog id="report-dialog">
+  <form method="dialog" class="stack">
+    <h2>Report this result</h2>
+    <label class="field"><span>Reason</span><select name="reason"><option value="wrong">The result looks wrong</option><option value="harmful">Harmful or illegal content</option><option value="privacy">Shows someone without consent</option><option value="other">Something else</option></select></label>
+    <label class="field"><span>Details (optional)</span><textarea name="note" rows="4" maxlength="1000"></textarea></label>
+    <div class="row"><button class="btn" value="send">Send report</button><button class="btn plain" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script><script src="{{ url_for('static', filename='js/result.js') }}" defer></script>{% endblock %}

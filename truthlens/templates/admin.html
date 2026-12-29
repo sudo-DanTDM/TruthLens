@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block main %}
+<div class="wrap dash">
+  <h1>Admin</h1>
+  <dl class="totals" id="totals"></dl>
+  <div class="charts"><section class="panel" id="daily"><h2>All checks in the last 14 days</h2></section><section class="panel" id="verdicts"><h2>Results</h2></section></div>
+  <section><h2>Models and services</h2><ul class="services" id="services"></ul></section>
+  <section><div class="list-head"><h2>Reported content</h2><div class="seg" role="group" aria-label="Filter reports" id="report-filter"><button aria-pressed="true" data-kind="open">Open</button><button aria-pressed="false" data-kind="">All</button></div></div><div id="reports"></div></section>
+  <section><div class="list-head"><h2>Users</h2><label class="search"><span class="vh">Search users</span><input id="user-search" type="search" placeholder="Search name or email"></label></div><div id="users"></div></section>
+  <section><div class="list-head"><h2>Detection history</h2><div class="seg" role="group" aria-label="Filter history" id="filter"><button aria-pressed="true" data-kind="">All</button><button aria-pressed="false" data-kind="media">Media</button><button aria-pressed="false" data-kind="news">News</button></div></div><div id="history"></div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script><script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>{% endblock %}

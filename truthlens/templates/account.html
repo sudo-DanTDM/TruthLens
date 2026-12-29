@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_auth.html" import field %}
+{% block title %}Your account{% endblock %}
+{% block main %}
+<section class="wrap narrow">
+  <h1>Your account</h1>
+  <p>{{ current_user.name }}<br>{{ current_user.email }}</p>
+  <h2>Change password</h2>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="password">
+    {{ field("current_password", "Current password", "password", "", "current-password") }}
+    {{ field("new_password", "New password", "password", "", "new-password", "At least 8 characters") }}
+    <button class="btn">Change password</button>
+  </form>
+  <h2>Delete account</h2>
+  <p>This removes your account, uploads and results for good.</p>
+  <form method="post" class="stack" data-confirm="Delete your account and everything in it? This cannot be undone.">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="delete">
+    {{ field("current_password", "Current password", "password", "", "current-password") }}
+    <button class="btn danger">Delete account</button>
+  </form>
+</section>
+{% endblock %}

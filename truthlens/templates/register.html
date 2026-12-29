@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_auth.html" import field %}
+{% block title %}Create a TruthLens account{% endblock %}
+{% block main %}
+<section class="wrap narrow">
+  <h1>Create account</h1>
+  <p>Your files and results stay private to your account. Administrators can see them to handle reports.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ field("name", "Name", "text", name, "name") }}
+    {{ field("email", "Email", "email", email, "email") }}
+    {{ field("password", "Password", "password", "", "new-password", "At least 8 characters") }}
+    <button class="btn">Create account</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('auth.login', next=request.args.get('next')) }}">Log in</a></p>
+</section>
+{% endblock %}

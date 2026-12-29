@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Check a news story{% endblock %}
+{% block main %}
+<section class="wrap work">
+  <h1>Check a news story</h1>
+  {% for name in missing %}<p class="note warn">{% if name == "Published fact-check ratings" %}Published fact-check ratings are unavailable because no Google Fact Check key is set. News, fact-checker headlines and Wikipedia are still searched.{% else %}{{ name }} is unavailable, so that part of the analysis will be skipped.{% endif %}</p>{% endfor %}
+  <form id="news-form" novalidate>
+    <div class="tabs" role="tablist" aria-label="What to check">
+      <button type="button" role="tab" id="t-headline" aria-controls="p-headline" aria-selected="true">Headline</button>
+      <button type="button" role="tab" id="t-article" aria-controls="p-article" aria-selected="false" tabindex="-1">Article text</button>
+      <button type="button" role="tab" id="t-url" aria-controls="p-url" aria-selected="false" tabindex="-1">Link</button>
+    </div>
+    <div role="tabpanel" id="p-headline" aria-labelledby="t-headline">
+      <label class="field"><span>Headline or claim</span><input name="headline" maxlength="500" placeholder="5G towers are spreading the coronavirus"></label>
+    </div>
+    <div role="tabpanel" id="p-article" aria-labelledby="t-article" hidden>
+      <label class="field"><span>Headline (optional)</span><input name="article_headline" maxlength="500"></label>
+      <label class="field"><span>Article text</span><textarea name="text" rows="11" maxlength="30000"></textarea></label>
+    </div>
+    <div role="tabpanel" id="p-url" aria-labelledby="t-url" hidden>
+      <label class="field"><span>Article address</span><input name="url" type="url" maxlength="2000" placeholder="https://"></label>
+    </div>
+    <p class="note error" id="form-error" role="alert" hidden></p>
+    <button class="btn violet" id="go">Analyse story</button>
+  </form>
+  <p class="hint">English only. Short claims are sent to Google News and Wikipedia as search terms. <a href="{{ url_for('pages.privacy') }}">How it works</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/detect.js') }}" defer></script>{% endblock %}

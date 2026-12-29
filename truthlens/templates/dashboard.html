@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Your dashboard{% endblock %}
+{% block main %}
+<div class="wrap dash">
+  <div class="dash-head"><h1>Your dashboard</h1><div class="row"><a class="btn" href="{{ url_for('pages.detect_media') }}">Check media</a><a class="btn violet" href="{{ url_for('pages.detect_news') }}">Check news</a></div></div>
+  <dl class="totals" id="totals"></dl>
+  <div class="charts"><section class="panel" id="daily"><h2>Checks in the last 14 days</h2></section><section class="panel" id="verdicts"><h2>Results</h2></section></div>
+  <section><div class="list-head"><h2>History</h2>
+    <div class="seg" role="group" aria-label="Filter history" id="filter"><button aria-pressed="true" data-kind="">All</button><button aria-pressed="false" data-kind="media">Media</button><button aria-pressed="false" data-kind="news">News</button></div></div>
+    <div id="history"></div></section>
+  <section><h2>Recent uploads</h2><div id="files"></div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/charts.js') }}" defer></script><script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>{% endblock %}
